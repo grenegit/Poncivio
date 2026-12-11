@@ -132,7 +132,9 @@ function Served() {
 /** Picks a server first; changing server comes back here without a reload. */
 function Standalone() {
   const queryClient = useQueryClient();
-  const [base, setBase] = React.useState(currentServer);
+  const [base, setBase] = React.useState(
+  "https://aiostreamsfortheweebsstable.midnightignite.me/jellyfin"
+);
   // Who's watching, asked across the saved servers.
   const [picking, setPicking] = React.useState(() => {
     const here = currentServer();
