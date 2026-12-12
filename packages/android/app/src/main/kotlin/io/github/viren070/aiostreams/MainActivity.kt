@@ -140,7 +140,7 @@ class MainActivity : ComponentActivity() {
         }
         // Edge to edge: the page keeps clear of the system bars with its own safe-area insets.
         web = AppWebView(this, onTv())
-        val splash = View(this).apply { setBackgroundResource(R.drawable.splash) }
+            val splash = View(this).apply { setBackgroundResource(R.drawable.splash) }
         this.splash = splash
         setContentView(FrameLayout(this).apply {
             addView(playback.stage, MATCH_PARENT, MATCH_PARENT)

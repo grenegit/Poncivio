@@ -180,7 +180,7 @@ function signInCopy(
       : t`Use the configuration’s password.`
     : pinSignIn
       ? t`Use your user name and PIN, or the configuration’s UUID and its password.`
-      : t`Use your configuration’s UUID or alias and its password.`;
+      : 'Select Request Connect and send your code to the owner to log in.';
   return {
     help,
     username: pinSignIn ? t`User or UUID` : t`UUID or alias`,
@@ -254,12 +254,17 @@ export function SignInPage({
                 className="mb-2 size-16 text-2xl"
               />
             )}
-            <h1 data-ui="page-title" className="text-xl font-semibold">
+            <h1 data-ui="page-title" className="hidden text-xl font-semibold">
               {user ? user.Name : t`Sign in`}
             </h1>
-            <p className="text-sm text-[--muted]">{copy.help}</p>
-          </div>
-          {!user && (
+            <h1 data-ui="page-title">
+              {user ? user.Name : t`Sign in`}
+            </h1>
+            <p className="text-sm text-[--muted]">
+              {copy.help}
+            </p>
+            </div>
+          {false && !user && (
             <TextInput
               label={copy.username}
               value={username}
@@ -270,16 +275,18 @@ export function SignInPage({
             />
           )}
           {/* A Jellyfin account can have no password; a configuration always has one. */}
-          <PasswordInput
-            label={copy.password}
-            autoFocus={!!user || !!defaultUsername}
-            value={password}
-            onValueChange={(value) => {
-              setPassword(value);
-              setPin(null);
-            }}
-            required={configSignIn}
-          />
+          {false && (
+            <PasswordInput
+              label={copy.password}
+              autoFocus={!!user || !!defaultUsername}
+              value={password}
+              onValueChange={(value) => {
+                setPassword(value);
+                setPin(null);
+              }}
+              required={configSignIn}
+            />
+          )}
           <AnimatePresence initial={false}>
             {pin !== null && (
               <motion.div
@@ -305,23 +312,24 @@ export function SignInPage({
             )}
           </AnimatePresence>
           <ErrorLine error={error} />
-          <Button
-            type="submit"
-            intent="white"
-            className="w-full rounded-full"
-            loading={busy}
-          >
-            <Trans>Sign in</Trans>
-          </Button>
-          <LinkRow
-            links={[
-              ...links,
-              !!onChangeServer && {
-                label: t`Change server`,
-                onClick: onChangeServer,
-              },
-            ]}
-          />
+          {false && (
+            <Button
+              type="submit"
+              intent="white"
+              className="w-full rounded-full"
+              loading={busy}
+            >
+              <Trans>Sign in</Trans>
+            </Button>
+          )}
+          <LinkRow links={links} />
+                    {!!onChangeServer && (
+                      <div className="hidden">
+                        <LinkRow
+                          links={[{ label: t`Change server`, onClick: onChangeServer }]}
+                        />
+                      </div>
+                    )}
         </form>
       </motion.div>
     </Screen>
@@ -539,7 +547,7 @@ export function SignInScreen({
     ? null
     : (chosen ?? (personal && users.length === 1 ? users[0] : null));
   const quickConnectLinks: SignInLink[] = quickConnectEnabled.data
-    ? [{ label: t`Quick Connect`, onClick: () => setQuickConnect(true) }]
+    ? [{ label: 'Request Connect', onClick: () => setQuickConnect(true) }]
     : [];
 
   if (users.length && !user && !typing) {
