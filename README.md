@@ -1,19 +1,19 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/selfhst/icons/png/aiostreams-light.png">
-    <img alt="AIOStreams" src="https://cdn.jsdelivr.net/gh/selfhst/icons/png/aiostreams.png" width="160" height="160">
+    <source media="(prefers-color-scheme: dark)" srcset="branding/SVG/Logo%20Gradient%20(No%20BG).svg">
+    <img alt="Poncivio" src="branding/SVG/Logo%20Gradient%20(No%20BG).svg" width="160" height="160">
   </picture>
 </p>
 
-<h1 align="center">AIOStreams</h1>
+<h1 align="center">Poncivio</h1>
 
 <p align="center">
   <strong>One addon for all your sources, and the apps to watch them in.</strong>
 </p>
 
 <p align="center">
-  AIOStreams brings your Stremio addons, debrid services and Usenet together into one list, filtered, sorted
-  and formatted your way, and plays it in Stremio or in its own apps for every screen.
+  Built on AIOStreams, Poncivio gathers your streams into a single unified list that you can filter, 
+sort, and format to match your preferences, with dedicated apps for every screen. Check it out!
 </p>
 
 <p align="center">
