@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<h1 align="center">Poncivio</h1>
+<h1 align="center">Poncivio by AIO</h1>
 
 <p align="center">
   <strong>One addon for all your sources, and the apps to watch them in.</strong>
