@@ -13,7 +13,7 @@
 
 <p align="center">
   Built on AIOStreams, Poncivio gathers your streams into a single unified list that you can filter, 
-  sort, and format to match your preferences, with dedicated apps for every screen. Check it out at
+  sort, and format to match your preferences, with dedicated apps for every screen. Check it out!
 </p>
 
 <p align="center">
