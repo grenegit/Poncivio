@@ -48,101 +48,100 @@ export function AccountSection() {
   return (
     <>
       <SettingsCard>
-        <SettingsRow
-          label={
-            <span className="flex items-center gap-3">
-              <UserAvatar name={user.Name} src={avatar} className="size-10" />
-              <span>
-                <span className="block text-base">{user.Name}</span>
-                <span className="block font-normal text-[--muted]">
-                  {info.name ?? serverAddress(client.base)}
-                </span>
-              </span>
-            </span>
-          }
-        >
-          <Button
-            intent="gray-outline"
-            className={button}
-            onClick={() => confirmSignOut.open()}
-          >
-            <Trans>Sign out</Trans>
-          </Button>
-        </SettingsRow>
-        {several && (
-          <SettingsRow
-            label={t`Switch profile`}
-            help={t`Watch as someone else on this configuration. A profile with a PIN needs it again after switching away.`}
-          >
-            <Button
-              intent="gray-outline"
-              className={button}
-              onClick={switchUser}
-            >
-              <Trans>Switch</Trans>
-            </Button>
-          </SettingsRow>
-        )}
-        {changeServer && (
-          <SettingsRow label={t`Server`} help={serverAddress(client.base)}>
-            <Button
-              intent="gray-outline"
-              className={button}
-              onClick={changeServer}
-            >
-              <Trans>Change server</Trans>
-            </Button>
-          </SettingsRow>
-        )}
-        {quickConnect.data && (
-          <SettingsRow
-            label={t`Quick Connect`}
-            help={t`Sign another device in as you, with the code it shows.`}
-          >
-            <Button
-              intent="gray-outline"
-              className={button}
-              onClick={() => setApproving(true)}
-            >
-              <Trans>Enter a code</Trans>
-            </Button>
-          </SettingsRow>
-        )}
-        {configure && (
-          <SettingsRow
-            label={t`Configuration`}
-            help={t`Addons, catalogs and profiles are set up on the configuration page.`}
-          >
-            <Button
-              intent="gray-outline"
-              className={button}
-              onClick={() => window.open(configure, '_blank')}
-            >
-              <Trans>Open</Trans>
-            </Button>
-          </SettingsRow>
-        )}
-      </SettingsCard>
-      {several && (
-        <SettingsCard
-          name="who-s-watching"
-          title={t`Who's watching`}
-          holds="device"
-        >
-          <Switch
-            side="right"
-            label={t`Ask when the app opens`}
-            help={t`Also when you come back to it after half an hour. Whoever was watching carries on without their PIN.`}
-            value={askWho}
-            onValueChange={setAskWho}
-          />
-        </SettingsCard>
-      )}
-      <ConfirmationDialog {...confirmSignOut} />
-      <QuickConnectDialog
-        open={approving}
-        onClose={() => setApproving(false)}
-      />
+              <SettingsRow
+                label={
+                  <span className="flex items-center gap-3">
+                    <UserAvatar name={user.Name} src={avatar} className="size-10" />
+                    <span>
+                      <span className="block text-base">{user.Name}</span>
+                      <span className="block font-normal text-[--muted]">
+                        {info.name ?? serverAddress(client.base)}
+                      </span>
+                    </span>
+                  </span>
+                }
+              >
+                <Button
+                  intent="gray-outline"
+                  className={button}
+                  onClick={() => confirmSignOut.open()}
+                >
+                  <Trans>Sign out</Trans>
+                </Button>
+              </SettingsRow>
+              {several && (
+                <SettingsRow
+                  label={t`Switch profile`}
+                  help={t`Watch as someone else on this configuration. A profile with a PIN needs it again after switching away.`}
+                >
+                  <Button
+                    intent="gray-outline"
+                    className={button}
+                    onClick={switchUser}
+                  >
+                    <Trans>Switch</Trans>
+                  </Button>
+                </SettingsRow>
+              )}
+              {false && changeServer && (
+                <SettingsRow label={t`Server`} help={serverAddress(client.base)}>
+                  <Button
+                    intent="gray-outline"
+                    className={button}
+                    onClick={changeServer}
+                  >
+                    <Trans>Change server</Trans>
+                  </Button>
+                </SettingsRow>
+              )}
+              {false && quickConnect.data && (
+                <SettingsRow
+                  label={t`Quick Connect`}
+                  help={t`Sign another device in as you, with the code it shows.`}
+                >
+                  <Button
+                    intent="gray-outline"
+                    className={button}
+                    onClick={() => setApproving(true)}
+                  >
+                    <Trans>Enter a code</Trans>
+                  </Button>
+                </SettingsRow>
+              )}
+              {false && configure && (
+                <SettingsRow
+                  label={t`Configuration`}
+                  help={t`Addons, catalogs and profiles are set up on the configuration page.`}
+                >
+                  <Button
+                    intent="gray-outline"
+                    className={button}
+                    onClick={() => window.open(configure, '_blank')}
+                  >
+                    <Trans>Open</Trans>
+                  </Button>
+                </SettingsRow>
+              )}
+            </SettingsCard>
+                  <SettingsCard title={`Support`}>
+                    <SettingsRow
+                      label={`Contact support`}
+                      help={`Send an email if you need help with your account or setup. Note that reactivation of an account will take 24 hrs—avoid signing out unless necessary.`}
+
+                    >
+                      <a
+                        href="mailto:grenegithub14@gmail.com"
+                        className="text-sm font-medium underline hover:opacity-80"
+                      >
+                        grenegithub14@gmail.com
+                      </a>
+                    </SettingsRow>
+                  </SettingsCard>
+                  <ConfirmationDialog {...confirmSignOut} />
+                  <QuickConnectDialog
+                    open={approving}
+                    onClose={() => setApproving(false)}
+                  />
     </>
   );
 }

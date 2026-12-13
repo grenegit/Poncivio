@@ -207,7 +207,7 @@ function sections(): Section[] {
           },
         ]
       : []),
-    ...(host.name === 'android-app'
+    ...(false && host.name === 'android-app'
       ? [
           {
             id: 'android',

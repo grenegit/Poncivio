@@ -451,8 +451,8 @@ function QuickConnectPage({
         </h1>
         <p className="text-sm text-[--muted]">
           {configureUrl(client.base, info)
-            ? t`Enter this code under Quick Connect in an app already signed in, or approve it on the configuration page.`
-            : t`Enter this code under Quick Connect in an app already signed in to this server.`}
+            ? `Please send this code to the app owner and wait for them to approve it. Because approval isn't automatic, reach out to the app owner if it hasn't been approved.`
+            : `Send this code to the app owner and wait for manual approval. Reach out if needed.`}
         </p>
         <div className="flex h-14 items-center justify-center">
           {request.data ? (

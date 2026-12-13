@@ -45,33 +45,37 @@ export function AboutSection() {
       ),
     staleTime: 5 * 60_000,
   });
-  const rows: [string, string | null | undefined][] = [
-    [
-      t`Server`,
-      info.data?.ServerName &&
-        (version
-          ? `${info.data.ServerName} (${version})`
-          : info.data.ServerName),
-    ],
-    [t`Address`, serverAddress(client.base)],
-    [t`Jellyfin API`, info.data?.Version],
-    [t`Web app`, __APP_COMMIT__],
-    ...(shell
-      ? ([
-          [
-            shell.platform === 'android' ? t`Android app` : t`Desktop app`,
-            shell.app,
-          ],
-          ...(shell.player && !shell.mpv
-            ? [[t`Player`, shell.player]]
-            : [
-                ['mpv', shell.mpv],
-                ['FFmpeg', shell.ffmpeg],
-              ]),
-          ...(shell.engine ? [[t`Stream engine`, shell.engine]] : []),
-        ] as [string, string | null][])
-      : []),
-  ];
+  const hiddenLabels = new Set<string>([t`Server`, t`Address`]);
+    const rows: [string, string | null | undefined][] = (
+      [
+        [
+          t`Server`,
+          info.data?.ServerName &&
+            (version
+              ? `${info.data.ServerName} (${version})`
+              : info.data.ServerName),
+        ],
+        [t`Address`, serverAddress(client.base)],
+        [t`Jellyfin API`, info.data?.Version],
+        [t`Web app`, __APP_COMMIT__],
+        ...(shell
+          ? ([
+              [
+                shell.platform === 'android' ? t`Android app` : t`Desktop app`,
+                shell.app,
+              ],
+              ...(shell.player && !shell.mpv
+                ? [[t`Player`, shell.player]]
+                : [
+                    ['mpv', shell.mpv],
+                    ['FFmpeg', shell.ffmpeg],
+                  ]),
+              ...(shell.engine ? [[t`Stream engine`, shell.engine]] : []),
+            ] as [string, string | null][])
+          : []),
+      ] as [string, string | null | undefined][]
+    ).filter(([label]) => !hiddenLabels.has(label));
+
   return (
     <>
       <SettingsCard>
