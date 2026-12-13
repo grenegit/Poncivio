@@ -94,7 +94,7 @@ export function NotInParty({ opening }: { opening: Opening }) {
                 choice
                   ? choice.open
                     ? t`Anyone with the invite can join, from any server.`
-                    : t`Only people signed in to this server can join.`
+                    : t`Only people signed in to this account can join.`
                   : t`A relay someone else runs, for people on other servers.`
               }
             />

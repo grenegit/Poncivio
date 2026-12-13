@@ -15,7 +15,7 @@ import { LicensesSetting } from './_components/licenses';
 import { SettingsCard, SettingsRow } from './_components/settings-card';
 import { DOCS_URL } from './_components/common';
 
-const REPO_URL = 'https://github.com/Viren070/AIOStreams';
+const REPO_URL = 'https://github.com/grenegit/poncivio';
 
 /** The desktop app's stable release, whose notes link each download. */
 const DESKTOP_DOWNLOAD_URL = `${REPO_URL}/releases/tag/desktop`;
@@ -29,7 +29,7 @@ const links = () => [
   {
     name: t`Documentation`,
     help: t`How to use the app and what each setting does.`,
-    url: `${DOCS_URL}/apps`,
+    url: `${REPO_URL}#readme`,
   },
 ];
 
