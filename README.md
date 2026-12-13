@@ -12,8 +12,8 @@
 </p>
 
 <p align="center">
-  AIOStreams brings your Stremio addons, debrid services and Usenet together into one list, filtered, sorted
-  and formatted your way, and plays it in Stremio or in its own apps for every screen.
+  Built on AIOStreams, Poncivio gathers your streams into a single unified list that you can filter, 
+  sort, and format to match your preferences, with dedicated apps for every screen. Check it out at
 </p>
 
 <p align="center">
