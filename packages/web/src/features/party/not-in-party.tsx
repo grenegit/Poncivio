@@ -29,7 +29,7 @@ import { type Opening, closePartySheet, showInvite } from './sheet-state';
 import { Section } from './common';
 
 function relayLabel(relay: RelayChoice): string {
-  return relay.own ? t`This server` : relayHost(relay.base);
+  return relay.own ? t`This server` : `Poncivio Relay`;
 }
 
 export function NotInParty({ opening }: { opening: Opening }) {
